@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Quest Life – Nhiệm vụ đời thường</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="wrap">
+  <aside class="card hero">
+    <h1>Quest Life</h1>
+    <div id="char"></div>
+    <div class="coin">🪙 <span id="pts">0</span> xu</div>
+    <div class="mu">Cấp <b id="lv">1</b> · <span id="xp">0</span>/100 XP</div>
+    <div class="bar"><i id="xpb"></i></div>
+    <div class="skins" id="skins"></div>
+    <button id="dl">📸 Tải ảnh nhân vật</button>
+    <button id="reset" class="mu">Mặc lại đồ gốc</button>
+    <button id="wipe" class="mu">Xóa toàn bộ dữ liệu</button>
+  </aside>
+  <main class="card">
+    <div class="tabs"><button id="t1" class="on">📜 Nhiệm vụ</button><button id="t2">🛍️ Cửa hàng</button><button id="t3">🎒 Tủ đồ</button></div>
+    <section id="v1">
+      <div class="add"><input type="text" id="qn" placeholder="Nhiệm vụ mới, vd: Chạy bộ 30 phút" maxlength="80"><input type="number" id="qp" value="10" min="1" max="999" title="Số xu thưởng"><button class="pri" id="qa">Thêm</button></div>
+      <div id="ql"></div>
+    </section>
+    <section id="v2" hidden>
+      <div class="chips" id="chips"></div>
+      <div class="grid" id="grid"></div>
+    </section>
+  </main>
+</div>
+<div class="toast" id="toast"></div>
+<script src="app.js"></script>
+</body>
+</html>
