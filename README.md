@@ -30,6 +30,4 @@ Mở `app.js`, mỗi món là một dòng, ví dụ thêm tóc:
 
 Món có `img` sẽ vẽ bằng ảnh thay cho hình vector. Hãy chỉ dùng ảnh bạn tự vẽ hoặc có quyền sử dụng.
 
-## Lưu ý
 
-Trang phục trong dự án này là hình vẽ gốc (SVG), không dùng hình của game nào. Nếu bạn dùng ảnh của game hay thương hiệu khác, hãy chắc chắn bạn có quyền sử dụng chúng.
