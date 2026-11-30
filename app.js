@@ -3,7 +3,7 @@
     return document.getElementById(id);
   }
 
-  var SKINS = ["#ffffff", "#ffe8d6", "#f4c7a1", "#dfa072", "#b8794e", "#7d4e31"];
+  var SKINS = ["#ffffff", "#fff0e3", "#f6cfb0", "#e3a77b", "#be7e52", "#845335"];
   var SLOTS = {
     hair: "Tóc",
     face: "Mặt",
@@ -40,29 +40,37 @@
 
   function addHair(id, name, rarity, color, styleType, price) {
     var fringe =
-      '<path d="M52 84C52 46 72 34 100 34C128 34 148 46 148 84L142 82L139 70L135 83L128 81L125 69L121 82L113 80L110 68L106 81L98 80L95 68L91 81L83 80L80 68L76 81L68 80L65 69L61 82Z" fill="' + color + '"/>' +
-      '<path d="M54 78C56 106 58 134 62 156L65 155C63 130 62 104 61 80Z" fill="' + color + '"/>' +
-      '<path d="M146 78C144 106 142 134 138 156L135 155C137 130 138 104 139 80Z" fill="' + color + '"/>';
+      '<path d="M51 85C51 45 72 33 100 33C128 33 149 45 149 85' +
+      'L143 82L140 70L136 83L129 81L126 69L122 82' +
+      'L114 80L111 68L107 81L99 80L96 68L92 81' +
+      'L84 80L81 68L77 81L69 80L66 69L62 82Z" fill="' + color + '"/>' +
+      '<path d="M53 78C55 108 57 136 61 160L64 159C62 132 61 105 60 80Z" fill="' + color + '"/>' +
+      '<path d="M147 78C145 108 143 136 139 160L136 159C138 132 139 105 140 80Z" fill="' + color + '"/>';
 
     var backSvg = "";
     var frontSvg = fringe;
 
     if (styleType === "buns") {
       frontSvg +=
-        '<circle cx="54" cy="40" r="21" fill="' + color + '"/>' +
-        '<circle cx="146" cy="40" r="21" fill="' + color + '"/>' +
-        '<path d="M50 58C46 66 46 76 50 84" stroke="' + color + '" stroke-width="3" fill="none"/>' +
-        '<path d="M150 58C154 66 154 76 150 84" stroke="' + color + '" stroke-width="3" fill="none"/>';
+        '<circle cx="52" cy="39" r="22" fill="' + color + '"/>' +
+        '<circle cx="148" cy="39" r="22" fill="' + color + '"/>' +
+        '<path d="M49 58C45 67 45 77 49 85" stroke="' + color + '" stroke-width="2.6" fill="none"/>' +
+        '<path d="M151 58C155 67 155 77 151 85" stroke="' + color + '" stroke-width="2.6" fill="none"/>';
     } else if (styleType === "long") {
       backSvg =
-        '<path d="M48 82C46 40 68 30 100 30C132 30 154 40 152 82C158 112 146 134 152 162C155 174 162 182 156 190C144 186 136 174 134 156C131 132 136 112 132 88H68C64 112 69 132 66 156C64 174 56 186 44 190C38 182 45 174 48 162C54 134 42 112 48 82Z" fill="' + color + '"/>';
+        '<path d="M47 82C45 39 68 29 100 29C132 29 155 39 153 82' +
+        'C160 112 147 136 154 166C157 179 164 188 157 196' +
+        'C144 191 136 177 134 158C131 132 136 112 132 88H68' +
+        'C64 112 69 132 66 158C64 177 56 191 43 196' +
+        'C36 188 43 179 46 166C53 136 40 112 47 82Z" fill="' + color + '"/>';
     } else if (styleType === "short") {
       backSvg =
-        '<path d="M50 80C48 42 70 32 100 32C130 32 152 42 150 80C152 104 146 120 134 126L130 86H70L66 126C54 120 48 104 50 80Z" fill="' + color + '"/>';
+        '<path d="M49 80C47 41 70 31 100 31C130 31 153 41 151 80' +
+        'C153 105 147 122 134 128L130 86H70L66 128C53 122 47 105 49 80Z" fill="' + color + '"/>';
     } else if (styleType === "twin") {
       backSvg =
-        '<path d="M54 56C34 62 28 96 34 138C36 152 44 162 42 172C52 166 56 152 54 134C50 104 52 78 60 66Z" fill="' + color + '"/>' +
-        '<path d="M146 56C166 62 172 96 166 138C164 152 156 162 158 172C148 166 144 152 146 134C150 104 148 78 140 66Z" fill="' + color + '"/>';
+        '<path d="M54 55C33 61 27 97 33 141C35 156 43 166 41 177C52 170 56 155 54 136C50 105 52 78 60 66Z" fill="' + color + '"/>' +
+        '<path d="M146 55C167 61 173 97 167 141C165 156 157 166 159 177C148 170 144 155 146 136C150 105 148 78 140 66Z" fill="' + color + '"/>';
     }
 
     addItem(id, "hair", name, rarity, { price: price, b: backSvg, f: frontSvg });
@@ -70,13 +78,13 @@
 
   function makeEye(cx) {
     return (
-      '<path d="M' + (cx - 12) + ' 95Q' + cx + ' 84 ' + (cx + 12) + ' 95" stroke="#2f2226" stroke-width="3.2" fill="none" stroke-linecap="round"/>' +
-      '<ellipse cx="' + cx + '" cy="99" rx="8.2" ry="9.5" fill="#2f2226" stroke="none"/>' +
-      '<ellipse cx="' + cx + '" cy="102" rx="6.2" ry="6.5" fill="#6b4b38" stroke="none"/>' +
-      '<ellipse cx="' + cx + '" cy="104" rx="4" ry="3.5" fill="#462e22" stroke="none"/>' +
-      '<circle cx="' + (cx + 2.8) + '" cy="95.5" r="2.8" fill="#ffffff" stroke="none"/>' +
-      '<circle cx="' + (cx - 2.5) + '" cy="103" r="1.4" fill="#ffffff" stroke="none"/>' +
-      '<path d="M' + (cx - 6) + ' 86Q' + cx + ' 83 ' + (cx + 6) + ' 86" stroke="#c78585" stroke-width="1.4" fill="none" stroke-linecap="round"/>'
+      '<path d="M' + (cx - 12.5) + ' 95Q' + cx + ' 83.5 ' + (cx + 12.5) + ' 95" stroke="#2f2226" stroke-width="3.4" fill="none" stroke-linecap="round"/>' +
+      '<ellipse cx="' + cx + '" cy="99" rx="8.5" ry="9.8" fill="#2f2226" stroke="none"/>' +
+      '<ellipse cx="' + cx + '" cy="102" rx="6.4" ry="6.8" fill="#6b4b38" stroke="none"/>' +
+      '<ellipse cx="' + cx + '" cy="104.5" rx="4.2" ry="3.6" fill="#462e22" stroke="none"/>' +
+      '<circle cx="' + (cx + 2.8) + '" cy="95.5" r="2.9" fill="#ffffff" stroke="none"/>' +
+      '<circle cx="' + (cx - 2.6) + '" cy="103.5" r="1.45" fill="#ffffff" stroke="none"/>' +
+      '<path d="M' + (cx - 6.5) + ' 86Q' + cx + ' 83 ' + (cx + 6.5) + ' 86" stroke="#c98686" stroke-width="1.35" fill="none" stroke-linecap="round"/>'
     );
   }
 
@@ -86,9 +94,9 @@
 
   var eyesCute = makeEye(78) + makeEye(122);
   var faceDetail =
-    '<path d="M71 80Q78 77 85 80" stroke="#3c2b2e" stroke-width="1.7" fill="none" stroke-linecap="round"/>' +
-    '<path d="M115 80Q122 77 129 80" stroke="#3c2b2e" stroke-width="1.7" fill="none" stroke-linecap="round"/>' +
-    '<circle cx="100" cy="108" r="1.4" fill="#d97b7b" stroke="none"/>' +
+    '<path d="M71 79.5Q78 76.5 85 79.5" stroke="#3c2b2e" stroke-width="1.65" fill="none" stroke-linecap="round"/>' +
+    '<path d="M115 79.5Q122 76.5 129 79.5" stroke="#3c2b2e" stroke-width="1.65" fill="none" stroke-linecap="round"/>' +
+    '<circle cx="100" cy="108" r="1.45" fill="#d97b7b" stroke="none"/>' +
     '<path d="M94 115Q100 121 106 115" stroke="#c25959" stroke-width="2.3" fill="none" stroke-linecap="round"/>';
 
   /* TÓC */
@@ -109,20 +117,20 @@
     d:
       makeLine("M71 97Q78 88 85 97") +
       makeLine("M115 97Q122 88 129 97") +
-      '<circle cx="100" cy="108" r="1.4" fill="#d97b7b" stroke="none"/>' +
+      '<circle cx="100" cy="108" r="1.45" fill="#d97b7b" stroke="none"/>' +
       '<path d="M92 114Q100 125 108 114Z" fill="#c95b5b" stroke="#b34747" stroke-width="1.6"/>'
   });
   addItem("f3", "face", "Nháy mắt", 0, {
     d:
       makeEye(78) +
       makeLine("M115 96Q122 89 129 96") +
-      '<circle cx="100" cy="108" r="1.4" fill="#d97b7b" stroke="none"/>' +
+      '<circle cx="100" cy="108" r="1.45" fill="#d97b7b" stroke="none"/>' +
       '<path d="M94 115Q100 121 106 115" stroke="#c25959" stroke-width="2.3" fill="none" stroke-linecap="round"/>'
   });
   addItem("f4", "face", "Ngạc nhiên", 0, {
     d:
       eyesCute +
-      '<circle cx="100" cy="108" r="1.4" fill="#d97b7b" stroke="none"/>' +
+      '<circle cx="100" cy="108" r="1.45" fill="#d97b7b" stroke="none"/>' +
       '<ellipse cx="100" cy="117" rx="4.5" ry="6" fill="#c95b5b" stroke="none"/>'
   });
   addItem("f6", "face", "Má hồng", 1, {
@@ -145,7 +153,8 @@
       '<rect x="61" y="156" width="16" height="8" fill="#f78ca2" stroke="none"/>' +
       '<rect x="123" y="156" width="16" height="8" fill="#f78ca2" stroke="none"/>' +
       '<rect x="61" y="176" width="16" height="7" fill="#f78ca2" stroke="none"/>' +
-      '<rect x="123" y="176" width="16" height="7" fill="#f78ca2" stroke="none"/>'
+      '<rect x="123" y="176" width="16" height="7" fill="#f78ca2" stroke="none"/>' +
+      '<path d="M113 135L111 153" stroke="#474957" stroke-width="3.6" stroke-linecap="round"/>'
   });
   addItem("t1", "top", "Áo thun kem", 0, { c: "#fffaf0", l: 0, d: "" });
   addItem("t2", "top", "Áo thun vàng", 0, { c: "#f7cb4d", l: 0, d: '<circle cx="100" cy="162" r="6" fill="#fff"/>' });
@@ -213,7 +222,7 @@
     var handIt = eq.hand ? getItem(eq.hand) : null;
 
     var s = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="' + (vb || "0 0 200 300") + '">';
-    s += '<g stroke="#3c2b33" stroke-width="2" stroke-linejoin="round" stroke-linecap="round">';
+    s += '<g stroke="#3c2b33" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round">';
 
     if (backIt && backIt.b) s += backIt.b;
     if (hairIt && hairIt.b) s += hairIt.b;
@@ -300,7 +309,7 @@
     return buildSvg(miniEq, VB[it.slot], 0);
   }
 
-  var KEY = "questlife-v3";
+  var KEY = "questlife-v4";
   var BASE = { hair: "h10", face: "f1", top: "t7", bottom: "b6", shoes: "s8" };
   var state = {
     quests: [],
@@ -462,101 +471,4 @@
 
   byId("ql").onclick = function (e) {
     var chk = e.target.closest("[data-c]");
-    var del = e.target.closest("[data-x]");
-    if (chk) {
-      var q = state.quests[Number(chk.dataset.c)];
-      if (!q) return;
-      if (!q.done) {
-        q.done = true;
-        state.pts += q.pts;
-        state.xp += q.pts;
-        showToast("+" + q.pts + " xu! Làm tốt lắm 🎉");
-      } else {
-        q.done = false;
-        state.pts = Math.max(0, state.pts - q.pts);
-        state.xp = Math.max(0, state.xp - q.pts);
-      }
-      render();
-    }
-    if (del) {
-      state.quests.splice(Number(del.dataset.x), 1);
-      render();
-    }
-  };
-
-  byId("chips").onclick = function (e) {
-    var btn = e.target.closest("[data-s]");
-    if (btn) {
-      cat = btn.dataset.s;
-      render();
-    }
-  };
-
-  byId("grid").onclick = function (e) {
-    var buyBtn = e.target.closest("[data-b]");
-    var eqBtn = e.target.closest("[data-e]");
-    if (buyBtn) {
-      var itBuy = getItem(buyBtn.dataset.b);
-      if (!itBuy || state.pts < itBuy.price) return;
-      state.pts -= itBuy.price;
-      state.owned.push(itBuy.id);
-      equipItem(itBuy);
-      showToast("Đã mua " + itBuy.name + " ✨");
-      render();
-    }
-    if (eqBtn) {
-      equipItem(getItem(eqBtn.dataset.e));
-      render();
-    }
-  };
-
-  byId("skins").onclick = function (e) {
-    var btn = e.target.closest("[data-k]");
-    if (btn) {
-      state.skin = Number(btn.dataset.k);
-      render();
-    }
-  };
-
-  byId("reset").onclick = function () {
-    state.eq = { hair: BASE.hair, face: BASE.face, top: BASE.top, bottom: BASE.bottom, shoes: BASE.shoes };
-    render();
-  };
-
-  byId("wipe").onclick = function () {
-    if (confirm("Xóa toàn bộ nhiệm vụ, xu và đồ đã mua?")) {
-      state = {
-        quests: [],
-        pts: 0,
-        xp: 0,
-        owned: [],
-        eq: { hair: BASE.hair, face: BASE.face, top: BASE.top, bottom: BASE.bottom, shoes: BASE.shoes },
-        skin: 0
-      };
-      render();
-    }
-  };
-
-  byId("dl").onclick = function () {
-    var box = byId("char");
-    if (!box || !box.firstElementChild) return;
-    var svgStr = new XMLSerializer().serializeToString(box.firstElementChild);
-    var img = new Image();
-    img.onload = function () {
-      var canvas = document.createElement("canvas");
-      canvas.width = 400;
-      canvas.height = 600;
-      var ctx = canvas.getContext("2d");
-      ctx.fillStyle = "#eaf5ff";
-      ctx.fillRect(0, 0, 400, 600);
-      ctx.drawImage(img, 0, 0, 400, 600);
-      var link = document.createElement("a");
-      link.href = canvas.toDataURL("image/png");
-      link.download = "nhan-vat.png";
-      link.click();
-    };
-    img.src = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svgStr);
-  };
-
-  render();
-})();
+    var del = e.target.closest
